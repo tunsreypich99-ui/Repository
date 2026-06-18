@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Name | UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0d0d12;
+    --surface: #15151e;
+    --border: rgba(255,255,255,0.08);
+    --accent: #7c6af7;
+    --accent2: #e05f8e;
+    --text: #f0eeff;
+    --muted: #888;
+    --nav-h: 64px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    background: rgba(13,13,18,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    font-weight: 500; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent); color: #fff; border: none;
+    padding: 8px 20px; border-radius: 999px; font-size: 14px;
+    font-weight: 600; cursor: pointer; transition: opacity .2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { opacity: .85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: calc(var(--nav-h) + 60px) 5% 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,106,247,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-left { flex: 1; max-width: 520px; }
+  .hero-eyebrow {
+    font-size: 13px; font-weight: 500; color: var(--muted);
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .hero-name {
+    font-size: clamp(36px, 5vw, 58px); font-weight: 700;
+    line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 12px;
+  }
+  .hero-name .highlight { color: var(--accent); }
+  .hero-role {
+    font-size: 18px; font-weight: 500; color: var(--accent2); margin-bottom: 20px;
+  }
+  .hero-desc { font-size: 16px; color: var(--muted); line-height: 1.75; margin-bottom: 32px; }
+  .hero-socials { display: flex; gap: 16px; margin-bottom: 36px; }
+  .hero-socials a {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none; font-size: 16px;
+    transition: border-color .2s, color .2s;
+  }
+  .hero-socials a:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #fff; border: none;
+    padding: 12px 28px; border-radius: 999px; font-size: 15px;
+    font-weight: 600; cursor: pointer; transition: opacity .2s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { opacity: .85; }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px 28px; border-radius: 999px; font-size: 15px;
+    font-weight: 500; cursor: pointer; transition: border-color .2s; text-decoration: none;
+  }
+  .btn-outline:hover { border-color: var(--accent); }
+
+  .hero-right { flex: 0 0 380px; position: relative; }
+  .photo-frame {
+    width: 340px; height: 420px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #1e1b38, #2a1f3d);
+    border: 1px solid var(--border);
+    overflow: hidden; position: relative;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .photo-placeholder {
+    width: 100%; height: 85%;
+    background: linear-gradient(180deg, #2c2560 0%, #1a1535 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 80px; color: rgba(124,106,247,.3);
+  }
+  .photo-badge {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: rgba(13,13,18,.85); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 20px; white-space: nowrap; text-align: center;
+  }
+  .photo-badge .name { font-size: 15px; font-weight: 600; }
+  .photo-badge .status {
+    font-size: 12px; color: var(--muted); display: flex;
+    align-items: center; gap: 6px; justify-content: center; margin-top: 2px;
+  }
+  .dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; }
+
+  /* ── STATS ── */
+  .stats {
+    display: flex; gap: 2px; padding: 0 5%;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat {
+    flex: 1; padding: 28px 20px; text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 32px; font-weight: 700; color: var(--accent); }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 5%; }
+  .section-tag {
+    font-size: 12px; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 40px); font-weight: 700; line-height: 1.2;
+    letter-spacing: -1px; margin-bottom: 16px;
+  }
+  .section-desc { font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 560px; }
+
+  /* ── ABOUT ── */
+  #about { border-top: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 48px; }
+  .skills-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .skill-tag {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 6px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+  }
+  .about-info p { font-size: 16px; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+
+  /* ── PROJECTS ── */
+  #projects { border-top: 1px solid var(--border); }
+  .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden; transition: border-color .2s, transform .2s;
+    cursor: pointer;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .project-thumb {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+  .thumb-1 { background: linear-gradient(135deg, #1e1438, #341b4a); }
+  .thumb-2 { background: linear-gradient(135deg, #0f2230, #1a3a4a); }
+  .thumb-3 { background: linear-gradient(135deg, #1a2210, #2a3c18); }
+  .project-body { padding: 20px; }
+  .project-tags { display: flex; gap: 8px; margin-bottom: 12px; }
+  .project-tag {
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+    background: rgba(124,106,247,.15); color: var(--accent);
+  }
+  .project-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .project-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact {
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  #contact .section-desc { margin: 0 auto 40px; }
+  .contact-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 24px; padding: 48px; max-width: 560px; margin: 0 auto;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px;
+    color: var(--text); font-size: 15px; font-family: inherit;
+    outline: none; transition: border-color .2s;
+    width: 100%;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--accent); }
+  .contact-form textarea { resize: vertical; min-height: 120px; }
+  .contact-form button {
+    background: var(--accent); color: #fff; border: none;
+    padding: 14px; border-radius: 12px; font-size: 15px;
+    font-weight: 600; cursor: pointer; transition: opacity .2s;
+  }
+  .contact-form button:hover { opacity: .85; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; color: var(--muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { flex-direction: column; padding-top: calc(var(--nav-h) + 40px); }
+    .hero-right { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .nav-links { display: none; }
+    .projects-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .stats { flex-wrap: wrap; }
+    .stat { flex: 1 0 40%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Your<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Hello, I am</p>
+    <h1 class="hero-name">Your <span class="highlight">Full</span><br/>Name Tun Sreypich</h1>
+    <p class="hero-role">UI/UX Designer &amp; Web Developer</p>
+    <p class="hero-desc">
+      I help businesses and individuals turn ideas into beautiful digital solutions —
+      elegant, functional, and built to last.
+    </p>
+    <div class="hero-socials">
+      <a href="#" aria-label="GitHub">GH</a>
+      <a href="#" aria-label="LinkedIn">in</a>
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="TikTok">TT</a>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects ↗</a>
+      <a href="#contact" class="btn-outline">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-frame">
+      <div class="photo-placeholder">
+        <!-- Replace this div with your <img src="your-photo.jpg"> -->
+        👤
+      </div>
+      <div class="photo-badge">
+        <div class="name">Your Name</div>
+        <div class="status"><span class="dot"></span> Available for work</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">3+</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Projects Done</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">15+</div>
+    <div class="stat-label">Happy Clients</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5★</div>
+    <div class="stat-label">Average Rating</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">About Me</div>
+  <h2 class="section-title">Passionate about great<br/>design &amp; clean code</h2>
+  <div class="about-grid">
+    <div class="about-info">
+      <p>
+        I'm a UI/UX Designer and Web Developer who loves creating digital products
+        that people enjoy using. I combine strong design principles with modern
+        development skills to build complete, polished experiences.
+      </p>
+      <p>
+        When I'm not designing or coding, I share my work and process on social media
+        to help others learn and grow in the industry.
+      </p>
+    </div>
+    <div>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:12px;">Tech &amp; Tools I Use</p>
+      <div class="skills-list">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Vite</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">UI/UX Design</span>
+        <span class="skill-tag">Framer Motion</span>
+        <span class="skill-tag">Git &amp; GitHub</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header">
+    <div>
+      <div class="section-tag">My Work</div>
+      <h2 class="section-title">Featured Projects</h2>
+    </div>
+    <a href="#" class="btn-outline" style="white-space:nowrap;">See All →</a>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-thumb thumb-1">🎨</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="project-tag">UI/UX</span><span class="project-tag">React</span></div>
+        <h3 class="project-title">E-Commerce Dashboard</h3>
+        <p class="project-desc">A clean, dark-themed admin dashboard for managing orders, products, and analytics.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb thumb-2">🌐</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="project-tag">Web App</span><span class="project-tag">Node.js</span></div>
+        <h3 class="project-title">Portfolio Website</h3>
+        <p class="project-desc">Personal portfolio built from scratch with React + Vite + Tailwind CSS.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb thumb-3">📱</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="project-tag">Mobile UI</span><span class="project-tag">Figma</span></div>
+        <h3 class="project-title">Food Delivery App</h3>
+        <p class="project-desc">Mobile app design with a focus on simple ordering flow and clean visuals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2 class="section-title">Let's work together</h2>
+  <p class="section-desc">Have a project in mind? Send me a message and I'll get back to you as soon as possible.</p>
+  <div class="contact-card">
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <input type="text" placeholder="Subject" />
+      <textarea placeholder="Tell me about your project..."></textarea>
+      <button type="submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Your Name. All rights reserved.</span>
+  <span>Built with React + Vite + Tailwind</span>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = 'Message Sent! ✓';
+  btn.style.background = '#4ade80';
+  btn.style.color = '#052e16';
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+    btn.style.color = '';
+    e.target.reset();
+  }, 3000);
+}
+</script>
+</body>
+</html>
